@@ -1,0 +1,1 @@
+mv_conffile /etc/rkrobot/telemetry-agent.conf /etc/telemetry-agent/telemetry-agent.conf 0.1+r4~

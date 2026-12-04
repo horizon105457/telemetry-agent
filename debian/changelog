@@ -1,0 +1,6 @@
+telemetry-agent (0.1+r6) unstable; urgency=medium
+
+  * First public snapshot of the standalone agent and receiver packages.
+  * Preserve existing agent configuration when upgrading from older packages.
+
+ -- horizon105457 <horizon105457@users.noreply.github.com>  Fri, 04 Dec 2026 23:00:00 +0800

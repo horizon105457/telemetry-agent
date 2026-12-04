@@ -1,0 +1,14 @@
+[Unit]
+Description=Latest telemetry snapshots from reporting devices
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/telemetry-receiver
+EnvironmentFile=/etc/telemetry-receiver/telemetry-receiver.conf
+DynamicUser=yes
+ProtectHome=yes
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

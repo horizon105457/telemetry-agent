@@ -1,0 +1,18 @@
+[Unit]
+Description=System telemetry agent
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/usr/lib/telemetry-agent
+EnvironmentFile=/etc/telemetry-agent/telemetry-agent.conf
+UnsetEnvironment=http_proxy https_proxy all_proxy HTTP_PROXY HTTPS_PROXY ALL_PROXY
+ExecStart=/usr/bin/python3 -B -m agent.main
+Restart=on-failure
+RestartSec=5
+DynamicUser=yes
+ProtectHome=yes
+Nice=10
+
+[Install]
+WantedBy=multi-user.target

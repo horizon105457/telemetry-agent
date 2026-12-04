@@ -1,0 +1,20 @@
+Source: telemetry-agent
+Section: misc
+Priority: optional
+Maintainer: horizon105457 <horizon105457@users.noreply.github.com>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.6.2
+Rules-Requires-Root: no
+
+Package: telemetry-agent
+Architecture: all
+Multi-Arch: foreign
+Depends: ${misc:Depends}, python3
+Recommends: ca-certificates
+Description: Board system telemetry and loopback metrics
+
+Package: telemetry-receiver
+Architecture: all
+Depends: ${misc:Depends}, python3
+Description: HTTP receiver and query API for telemetry snapshots
+ Keeps the most recent sample per device in memory and reports offline age.
