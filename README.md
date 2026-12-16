@@ -32,14 +32,21 @@ POST /telemetry 接受最多 64 KiB 的 1.5 JSON，支持扩展指标。成功 2
 
 从早于 0.1+r4 的旧版升级时，Debian 会把 /etc/rkrobot/telemetry-agent.conf 迁移到当前组件配置目录。
 
-在源码根目录构建两个包后，可从解包载荷验证双设备上报、离线、恢复和本地采样。测试使用临时回环端口。
+从 [Releases](https://github.com/horizon105457/telemetry-agent/releases) 下载两个 deb 和 SHA256SUMS，
+在同一目录运行 `sha256sum -c SHA256SUMS`。采集端只需安装 agent，接收端按需安装 receiver。
+两个包均为 Architecture: all。默认仅监听回环地址。
+
+在仓库根目录运行以下命令，测试包内容、服务安装钩子、双设备上报、离线及恢复。
+测试使用临时回环端口，无需启动系统服务。
 
 ```sh
-stage=$(mktemp -d)
-dpkg-deb -x ../telemetry-agent_0.1+r6_all.deb "$stage/telemetry-agent-root"
-dpkg-deb -x ../telemetry-receiver_0.1+r6_all.deb "$stage/telemetry-receiver-root"
-python3 tests/two-agents.py "$stage"
+dpkg-buildpackage -us -uc -b
+sh tests/packages.sh ..
 ```
+
+推送 main、提交 PR 和手动触发均执行构建与测试。发布标签应与 debian/changelog
+版本一致，例如 v0.2.0。Ubuntu 24.04 amd64 与 arm64 原生运行器验证同一批文件后，
+标签推送才会创建 Release 并上传这两个包和 SHA256SUMS。
 
 ## 来源与许可
 

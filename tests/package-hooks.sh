@@ -36,5 +36,10 @@ cmp "$EVENTS" "$stage/expected"
 WAS_ENABLED=no sh "$postinst" configure 0.1+r1
 printf 'unmask\nwas-enabled\nupdate-state\n' > "$stage/expected"
 cmp "$EVENTS" "$stage/expected"
-test ! -f "$root/DEBIAN/prerm"
+# The conffile migration also generates prerm on older debhelper.
+if [ -f "$root/DEBIAN/prerm" ]; then
+    if grep -Eq 'deb-systemd-invoke|systemctl|invoke-rc.d' "$root/DEBIAN/prerm"; then
+        exit 1
+    fi
+fi
 printf '%s\n' 'PASS: conffile, fresh enable, disabled upgrade preservation, no service action'
